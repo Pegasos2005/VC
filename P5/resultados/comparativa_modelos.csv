@@ -1,0 +1,5 @@
+,accuracy test,F1 macro,entrenamiento (min),inferencia (ms/cara),tamaño modelo (MB)
+Autocaras + KNN,0.327,0.355,0.083,5.768,29.151
+HOG+LBP + SVM,0.57,0.557,16.016,15.673,71.006
+CNN propia,0.687,0.663,75.188,6.409,7.089
+DeepFace.analyze,0.564,0.547,,9.7,5.977
