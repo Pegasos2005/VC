@@ -216,6 +216,9 @@ class Particulas:
 # ----------------------------------------------------------------------------
 # Bucle de vídeo común: webcam o archivo, grabación opcional
 # ----------------------------------------------------------------------------
+FPS_GRABACION = 20  # fps del vídeo grabado con la webcam (--grabar)
+
+
 def argumentos(descripcion):
     ap = argparse.ArgumentParser(description=descripcion)
     ap.add_argument("--fuente", default="0", help="índice de cámara o ruta a un vídeo (por defecto 0)")
@@ -259,9 +262,15 @@ def bucle_video(args, procesar, titulo, teclado=None):
         if args.grabar:
             if escritor is None:
                 escritor = cv2.VideoWriter(args.grabar, cv2.VideoWriter_fourcc(*"mp4v"),
-                                           fps_in if not es_camara else 20,
+                                           fps_in if not es_camara else FPS_GRABACION,
                                            (salida.shape[1], salida.shape[0]))
-            escritor.write(salida)
+                t_inicio, escritos = t, 0
+            # Con la webcam, cada fotograma se repite las veces necesarias para que el vídeo
+            # dure lo mismo que la sesión real aunque el procesado vaya a menos fps.
+            veces = 1 if not es_camara else int((t - t_inicio) * FPS_GRABACION) + 1 - escritos
+            for _ in range(max(veces, 0)):
+                escritor.write(salida)
+                escritos += 1
         cv2.imshow(titulo, salida)
         k = cv2.waitKey(1) & 0xFF
         if k in (27, ord("q")):

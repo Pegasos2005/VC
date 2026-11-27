@@ -18,7 +18,6 @@ Dos prototipos que **reaccionan a la información extraída de la cara** en tiem
 | `tragaldabas.py` | Prototipo 2 |
 | `comun.py` | Detector MediaPipe, alineado de cara, partículas y bucle de vídeo compartidos |
 | `modelo_emociones.py` | Arquitectura de la CNN, descriptores HOG+LBP y clasificadores para inferencia |
-| `crear_gif.py` | Monta el GIF de la entrega a partir de los vídeos grabados |
 | `modelos/` | `emociones_cnn.pt` (CNN), `emociones_svm.joblib` (SVM), `face_landmarker.task` (MediaPipe), historial y predicciones de DeepFace |
 | `resultados/` | Figuras del cuaderno y tabla `comparativa_modelos.csv` |
 
@@ -26,7 +25,7 @@ Dos prototipos que **reaccionan a la información extraída de la cara** en tiem
 
 ```
 conda activate helen          # Python 3.11
-pip install mediapipe torch torchvision scikit-learn scikit-image opencv-contrib-python deepface tf-keras kagglehub imageio
+pip install mediapipe torch torchvision scikit-learn scikit-image opencv-contrib-python deepface tf-keras kagglehub
 ```
 
 ```
@@ -149,10 +148,10 @@ La discusión completa está al final del cuaderno.
 ```
 python espejo_emocional.py --grabar espejo.mp4
 python tragaldabas.py --grabar tragaldabas.mp4
-python crear_gif.py resultados/demo.gif espejo.mp4:3-15 tragaldabas.mp4:5-20
 ```
 
-`crear_gif.py` recorta los tramos indicados (en segundos), reduce el vídeo a 480 px y 10 fps y limita el GIF a 30 s.
+Con la webcam el vídeo se graba a 20 fps a velocidad real, aunque el procesado vaya más lento
+(cada fotograma se repite lo necesario). El GIF se monta después con `ffmpeg`, a 400 px de ancho y como máximo 30 s.
 
 ## Referencias
 
