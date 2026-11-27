@@ -7,3 +7,4 @@ P4/rtdetr-l.pt
 P4/runs/detect/matriculas_rtdetr_l/weights/last.pt
 P5/datos/
 __pycache__/
+P5/*.mp4

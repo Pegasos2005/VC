@@ -8,7 +8,6 @@ Dos prototipos que **reaccionan a la información extraída de la cara** en tiem
 | **2. Tragaldabas** ([`tragaldabas.py`](tragaldabas.py)) | Landmarks de boca, ojos y frente y *blendshapes* (MediaPipe) | Juego de 1 o 2 jugadores que se controla solo con la cara |
 
 ![Demo](resultados/demo.gif)
-<!-- TODO: grabar la demo (ver sección "Grabar la demo") -->
 
 ## Contenido de la carpeta
 

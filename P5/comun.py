@@ -1,6 +1,7 @@
 """Utilidades comunes a los dos prototipos: detector de caras y landmarks con
 MediaPipe Face Landmarker, alineado de la cara, captura de vídeo y grabación.
 """
+import os
 import argparse
 import math
 import time
@@ -231,7 +232,7 @@ def bucle_video(args, procesar, titulo, teclado=None):
     """
     fuente = int(args.fuente) if args.fuente.isdigit() else args.fuente
     es_camara = isinstance(fuente, int)
-    cap = cv2.VideoCapture(fuente, cv2.CAP_DSHOW) if es_camara else cv2.VideoCapture(fuente)
+    cap = cv2.VideoCapture(fuente, cv2.CAP_DSHOW) if es_camara and os.name == "nt" else cv2.VideoCapture(fuente)
     if es_camara:
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
